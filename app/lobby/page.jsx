@@ -66,12 +66,12 @@ export default function LobbyPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {players.map((p, i) => (
-              <div key={p.id} className="player-chip" style={{ animationDelay: `${i * 40}ms`, border: p.id === player?.id ? '1px solid var(--primary)' : undefined }}>
+              <div key={p.id} className="player-chip" style={{ animationDelay: `${i * 40}ms`, border: p.id === player?.playerId ? '1px solid var(--primary)' : undefined }}>
                 <div style={{ width: 28, height: 28, borderRadius: '50%', background: `${getColor(p.name)}25`, color: getColor(p.name), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700 }}>
                   {p.name.charAt(0).toUpperCase()}
                 </div>
                 <span>{p.name}</span>
-                {p.id === player?.id && <span style={{ color: 'var(--primary)', fontSize: 11, fontWeight: 700 }}>YOU</span>}
+                {p.id === player?.playerId && <span style={{ color: 'var(--primary)', fontSize: 11, fontWeight: 700 }}>YOU</span>}
               </div>
             ))}
             {players.length === 0 && (
